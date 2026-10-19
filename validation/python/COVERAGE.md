@@ -10,13 +10,10 @@ and what it does not assert is added there.
 The main table has one row per row of the skill file's "Quick reference — common mistakes" table,
 with the first column copied verbatim; `../check_coverage.py` fails when the two tables drift apart.
 The claims were verified against objectbox-python **5.0.0** (`requirements.txt`: `objectbox-sync`,
-so the Sync snippets run; native library objectbox-sync-clib 5.3.2) on Linux x64, on 2026-10-19,
-using objectbox-python commit `4f12cc2` (package version 5.0.0b2), before the `v5.0.0` tag existed;
-before with commits `f0a0588` and `b1dec39` (2026-10-19), `d51718e` (2026-10-18) and first `be7e37b` (2026-10-14).
-Until that tag is pushed, `../check_upstream.py --binding python` fails at the pinned tag;
-run it against a local checkout:
-`run.sh --repo objectbox-python=<checkout> --ref 4f12cc2` (with `PYTHON` set to an interpreter
-that has that build installed).
+so the Sync snippets run; native library objectbox-sync-clib 5.3.2) on Linux x64, on 2026-10-19:
+the released packages from PyPI and the `v5.0.0` tag (commit `0f73b8a`).
+Before the release, they were verified against commits of the release candidate: `4f12cc2`, `f0a0588` and
+`b1dec39` (2026-10-19), `d51718e` (2026-10-18) and first `be7e37b` (2026-10-14).
 
 The Upstream column cites tests as `tests/<file>.py::<test function>` in
 [objectbox-python](https://github.com/objectbox/objectbox-python).
@@ -24,7 +21,7 @@ The Upstream column cites tests as `tests/<file>.py::<test function>` in
 which cited tests changed on a pin bump.
 A locator is only written after reading the test body; a grep hit is a candidate, not evidence.
 
-"Recorded run" means a script run against a 5.0.0 release candidate (2026-10-14 or 2026-10-18),
+"Recorded run" means a script run against a 5.0.0 release candidate (2026-10-14 to 2026-10-19),
 with its output quoted; it is evidence until an upstream test asserts the same.
 
 Status values:
